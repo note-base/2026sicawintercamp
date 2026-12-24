@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SICA KNIGHTS | Winter Camp 2026 Mind Training</title>
+  <!-- Google Fonts: Inter & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#6B1325',
+              light: '#8A1C32',
+              dark: '#4D0C19',
+            },
+            gold: {
+              DEFAULT: '#C5A059',
+              light: '#D9B66C',
+              soft: '#FBF6EC',
+            },
+            ice: '#F8FAFC',
+            slateDark: '#1E293B',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
+            display: ['"Inter"', '"Noto Sans KR"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8FAFC;
+      color: #1E293B;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* 부드러운 탭 전환 애니메이션 */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideUp 0.3s ease-out;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    /* 카드 뽑기 애니메이션 */
+    @keyframes popIn {
+      0% { transform: scale(0.94); opacity: 0.5; }
+      70% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* 가로 스크롤바 숨김 (모바일 탭바) */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       HEADER: SICA KNIGHTS BURGUNDY BANNER + ICE RINK FACEOFF
+  ========================================================== -->
+  <header class="relative overflow-hidden bg-gradient-to-br from-burgundy-dark via-burgundy to-burgundy-light text-white shadow-lg">
+    <!-- 은은한 아이스링크 페이스오프 서클 SVG 배경 -->
+    <svg class="absolute inset-0 w-full h-full opacity-15 pointer-events-none" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect x="20" y="16" width="760" height="228" rx="40" fill="none" stroke="#D9B66C" stroke-width="2" />
+      <line x1="400" y1="16" x2="400" y2="244" stroke="#D9B66C" stroke-width="2" />
+      <circle cx="400" cy="130" r="64" fill="none" stroke="#D9B66C" stroke-width="2" />
+      <circle cx="400" cy="130" r="8" fill="#D9B66C" />
+      <circle cx="160" cy="130" r="38" fill="none" stroke="#D9B66C" stroke-width="1.5" stroke-dasharray="6 6" />
+      <circle cx="640" cy="130" r="38" fill="none" stroke="#D9B66C" stroke-width="1.5" stroke-dasharray="6 6" />
+    </svg>
+
+    <div class="relative max-w-4xl mx-auto px-4 py-7 sm:py-9 text-center">
+      <!-- 팀 배지 -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-gold/40 text-gold-light text-xs font-bold tracking-widest uppercase mb-3">
+        <span>🏒</span>
+        <span>Seoul International Christian Academy</span>
+      </div>
+
+      <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+        SICA KNIGHTS <span class="text-gold-light">WINTER CAMP 2026</span>
+      </h1>
+
+      <p class="mt-2.5 text-base sm:text-lg font-bold text-white/95">
+        어떤 선수가 되고 싶나요?
+      </p>
+      <p class="text-xs sm:text-sm font-semibold tracking-wider text-gold-light/90 uppercase mt-0.5">
+        WHAT KIND OF PLAYER DO YOU WANT TO BE?
+      </p>
+
+      <!-- 상단 누적 마인드 트레이닝 카운터 배지 -->
+      <div class="mt-4 inline-flex items-center gap-2 bg-black/25 backdrop-blur-sm px-4 py-1.5 rounded-full border border-white/15 text-xs sm:text-sm">
+        <span>🏅</span>
+        <span class="text-white/85">나의 마인드 트레이닝 완료:</span>
+        <strong id="header-stamp-count" class="text-gold-light font-extrabold text-base">0회</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       STICKY NAVIGATION TABS (4 TABS)
+  ========================================================== -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-2 sm:px-4">
+      <div class="grid grid-cols-4 gap-1 sm:gap-2 py-2" role="tablist" aria-label="마인드 트레이닝 탭">
+        <button type="button" onclick="switchTab('day1')" id="tab-btn-day1" role="tab" aria-selected="true"
+          class="tab-btn flex flex-col items-center justify-center py-2.5 px-1 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-burgundy text-white shadow-sm">
+          <span class="text-[10px] sm:text-xs opacity-85 font-semibold">DAY 1 · 12.22</span>
+          <span class="mt-0.5 truncate w-full text-center">존중 & 팀워크</span>
+        </button>
+
+        <button type="button" onclick="switchTab('day2')" id="tab-btn-day2" role="tab" aria-selected="false"
+          class="tab-btn flex flex-col items-center justify-center py-2.5 px-1 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+          <span class="text-[10px] sm:text-xs opacity-75 font-semibold">DAY 2 · 12.23</span>
+          <span class="mt-0.5 truncate w-full text-center">노력 & 책임감</span>
+        </button>
+
+        <button type="button" onclick="switchTab('day3')" id="tab-btn-day3" role="tab" aria-selected="false"
+          class="tab-btn flex flex-col items-center justify-center py-2.5 px-1 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+          <span class="text-[10px] sm:text-xs opacity-75 font-semibold">DAY 3 · 12.24</span>
+          <span class="mt-0.5 truncate w-full text-center">겸손 & 스포츠</span>
+        </button>
+
+        <button type="button" onclick="switchTab('check')" id="tab-btn-check" role="tab" aria-selected="false"
+          class="tab-btn flex flex-col items-center justify-center py-2.5 px-1 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:bg-slate-100">
+          <span class="text-[10px] sm:text-xs opacity-75 font-semibold">MIND CHECK</span>
+          <span class="mt-0.5 truncate w-full text-center">훈련 전 체크</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+  ========================================================== -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-6 sm:py-8 space-y-8">
+
+    <!-- =======================================================
+         TAB 1: DAY 1 - RESPECT & TEAMWORK (12.22 TUE)
+    ======================================================== -->
+    <section id="panel-day1" class="tab-panel active space-y-6">
+      <!-- Day 1 타이틀 배너 -->
+      <div class="rounded-2xl bg-gradient-to-r from-burgundy to-burgundy-light text-white p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="inline-block text-xs font-bold tracking-widest uppercase text-gold-light">DAY 1 · 2026.12.22 TUE</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-1">RESPECT & TEAMWORK</h2>
+          <p class="text-sm text-white/90 font-medium">존중하고 함께하는 선수</p>
+        </div>
+        <div class="text-3xl sm:text-4xl">🤝</div>
+      </div>
+
+      <!-- 1. 핵심 개념 카드: What is respect? -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">RESPECT / 존중</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">What is respect? 존중이란 무엇일까요?</h3>
+        <div class="mt-4 p-4 sm:p-5 rounded-xl bg-gold-soft border-l-4 border-gold">
+          <p class="font-display text-base sm:text-lg font-extrabold text-burgundy">Every person matters.</p>
+          <p class="text-base sm:text-lg font-bold text-slateDark mt-0.5">모든 사람은 소중해요.</p>
+          <p class="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+            나와 달라도, 하키를 처음 배우더라도 그 사람을 소중하게 대하는 것이 존중이에요.
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. Who do we respect? (4개 그리드 카드) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">WHO DO WE RESPECT?</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">우리는 누구를 존중해야 할까요?</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center text-xl shrink-0">👨‍👩‍👧</div>
+            <div>
+              <h4 class="font-bold text-slateDark">Parents <span class="text-burgundy">부모님</span></h4>
+              <p class="text-sm text-slate-600 mt-0.5">도와주시는 일에 감사하기</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center text-xl shrink-0">📋</div>
+            <div>
+              <h4 class="font-bold text-slateDark">Coaches <span class="text-burgundy">코치님</span></h4>
+              <p class="text-sm text-slate-600 mt-0.5">설명할 때 집중해서 듣기</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center text-xl shrink-0">🏒</div>
+            <div>
+              <h4 class="font-bold text-slateDark">Teammates <span class="text-burgundy">팀원</span></h4>
+              <p class="text-sm text-slate-600 mt-0.5">실수해도 비난하지 않기</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center text-xl shrink-0">🌟</div>
+            <div>
+              <h4 class="font-bold text-slateDark">Everyone <span class="text-burgundy">모두</span></h4>
+              <p class="text-sm text-slate-600 mt-0.5">상대 팀, 심판, 직원과 나 자신도 존중하기</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. 인터랙티브 상황 퀴즈 (Situation 1 & 2) -->
+      <div class="space-y-4">
+        <!-- Situation 1 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-burgundy text-white text-xs font-bold">SITUATION 1</span>
+            <span class="text-xs font-bold text-slate-500">친구가 실수했을 때</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slateDark mt-2">“친구가 패스를 놓쳐 골을 먹혔어요.”</h3>
+          <p class="text-sm text-slate-500 mt-1">나라면 어떤 말을 할까요? 아래에서 선택해 보세요!</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <button type="button" onclick="handleQuiz('d1s1', 'A')"
+              class="quiz-opt-d1s1 text-left p-4 rounded-xl border-2 border-slate-200 hover:border-burgundy/50 bg-slate-50 transition-all active:scale-[0.99]">
+              <span class="inline-block w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-extrabold text-center leading-7 text-sm mr-2">A</span>
+              <span class="font-bold text-slateDark">“너 때문에 졌잖아!”</span>
+            </button>
+            <button type="button" onclick="handleQuiz('d1s1', 'B')"
+              class="quiz-opt-d1s1 text-left p-4 rounded-xl border-2 border-slate-200 hover:border-burgundy/50 bg-slate-50 transition-all active:scale-[0.99]">
+              <span class="inline-block w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-extrabold text-center leading-7 text-sm mr-2">B</span>
+              <span class="font-bold text-slateDark">“괜찮아, 다시 해보자!”</span>
+            </button>
+          </div>
+          <div id="feedback-d1s1" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+
+        <!-- Situation 2 -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-burgundy text-white text-xs font-bold">SITUATION 2</span>
+            <span class="text-xs font-bold text-slate-500">처음 하키를 배우는 친구가 왔어요</span>
+          </div>
+          <h3 class="text-lg font-extrabold text-slateDark mt-2">“아직 스케이팅이 서툰 친구를 만났어요.”</h3>
+          <p class="text-sm text-slate-500 mt-1">나라면 어떻게 행동할까요?</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+            <button type="button" onclick="handleQuiz('d1s2', 'A')"
+              class="quiz-opt-d1s2 text-left p-4 rounded-xl border-2 border-slate-200 hover:border-burgundy/50 bg-slate-50 transition-all active:scale-[0.99]">
+              <span class="inline-block w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-extrabold text-center leading-7 text-sm mr-2">A</span>
+              <span class="font-bold text-slateDark">잘 못한다고 놀린다.</span>
+            </button>
+            <button type="button" onclick="handleQuiz('d1s2', 'B')"
+              class="quiz-opt-d1s2 text-left p-4 rounded-xl border-2 border-slate-200 hover:border-burgundy/50 bg-slate-50 transition-all active:scale-[0.99]">
+              <span class="inline-block w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-extrabold text-center leading-7 text-sm mr-2">B</span>
+              <span class="font-bold text-slateDark">먼저 인사하고 도와준다.</span>
+            </button>
+          </div>
+          <div id="feedback-d1s2" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+        </div>
+      </div>
+
+      <!-- 4. Which team is stronger? (SVG 링크 다이어그램 비교) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">TEAMWORK / 팀워크</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">Which team is stronger?</h3>
+        <p class="text-sm text-slate-600 mt-0.5">실력이 뛰어난 선수들만 모으면 최고의 팀이 될까요?</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          <!-- TEAM A -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 flex flex-col items-center text-center">
+            <svg class="w-full max-w-[260px] h-auto mb-3" viewBox="0 0 260 130" aria-label="Team A 아이스링크 다이어그램">
+              <rect x="4" y="4" width="252" height="122" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+              <line x1="130" y1="4" x2="130" y2="126" stroke="#E2E8F0" stroke-width="2" />
+              <circle cx="130" cy="65" r="22" fill="none" stroke="#E2E8F0" stroke-width="2" />
+              <circle cx="55" cy="36" r="10" fill="#6B1325" />
+              <circle cx="55" cy="94" r="10" fill="#6B1325" />
+              <circle cx="130" cy="65" r="10" fill="#6B1325" />
+              <circle cx="205" cy="36" r="10" fill="#6B1325" />
+              <circle cx="205" cy="94" r="10" fill="#6B1325" />
+            </svg>
+            <span class="text-xs font-extrabold tracking-wider text-burgundy uppercase">TEAM A</span>
+            <p class="text-sm font-semibold text-slate-700 mt-1">개인 실력은 뛰어나지만<br />서로 돕지 않는 선수들</p>
+          </div>
+
+          <!-- TEAM B -->
+          <div class="rounded-xl border-2 border-gold bg-gold-soft/50 p-4 flex flex-col items-center text-center">
+            <svg class="w-full max-w-[260px] h-auto mb-3" viewBox="0 0 260 130" aria-label="Team B 아이스링크 다이어그램">
+              <rect x="4" y="4" width="252" height="122" rx="18" fill="#FFFFFF" stroke="#C5A059" stroke-width="2" />
+              <line x1="130" y1="4" x2="130" y2="126" stroke="#E2E8F0" stroke-width="2" />
+              <circle cx="130" cy="65" r="22" fill="none" stroke="#E2E8F0" stroke-width="2" />
+              <line x1="55" y1="36" x2="205" y2="36" stroke="#94A3B8" stroke-width="2.5" />
+              <line x1="55" y1="94" x2="205" y2="94" stroke="#94A3B8" stroke-width="2.5" />
+              <line x1="55" y1="36" x2="130" y2="65" stroke="#94A3B8" stroke-width="2.5" />
+              <line x1="55" y1="94" x2="130" y2="65" stroke="#94A3B8" stroke-width="2.5" />
+              <line x1="205" y1="36" x2="130" y2="65" stroke="#94A3B8" stroke-width="2.5" />
+              <line x1="205" y1="94" x2="130" y2="65" stroke="#94A3B8" stroke-width="2.5" />
+              <circle cx="55" cy="36" r="10" fill="#1E293B" />
+              <circle cx="55" cy="94" r="10" fill="#1E293B" />
+              <circle cx="130" cy="65" r="10" fill="#1E293B" />
+              <circle cx="205" cy="36" r="10" fill="#1E293B" />
+              <circle cx="205" cy="94" r="10" fill="#1E293B" />
+            </svg>
+            <span class="text-xs font-extrabold tracking-wider text-slateDark uppercase">TEAM B ⭐</span>
+            <p class="text-sm font-bold text-slateDark mt-1">서로 믿고 부족한 부분을<br />채워주는 선수들</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. How to be a great teammate (5가지 방법) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">HOW TO BE A GREAT TEAMMATE</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">좋은 팀원이 되는 다섯 가지 방법</h3>
+        <div class="mt-4 space-y-2.5">
+          <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="w-8 h-8 rounded-lg bg-burgundy text-white font-extrabold text-xs flex items-center justify-center shrink-0">01</span>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:gap-3">
+              <span class="font-display font-bold text-burgundy w-36">Communication</span>
+              <span class="text-sm text-slate-700">서로 이야기하고 듣기</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="w-8 h-8 rounded-lg bg-burgundy text-white font-extrabold text-xs flex items-center justify-center shrink-0">02</span>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:gap-3">
+              <span class="font-display font-bold text-burgundy w-36">Encouragement</span>
+              <span class="text-sm text-slate-700">실수한 친구에게 힘이 되는 말 하기</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="w-8 h-8 rounded-lg bg-burgundy text-white font-extrabold text-xs flex items-center justify-center shrink-0">03</span>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:gap-3">
+              <span class="font-display font-bold text-burgundy w-36">Trust</span>
+              <span class="text-sm text-slate-700">팀원을 믿어주기</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="w-8 h-8 rounded-lg bg-burgundy text-white font-extrabold text-xs flex items-center justify-center shrink-0">04</span>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:gap-3">
+              <span class="font-display font-bold text-burgundy w-36">Support</span>
+              <span class="text-sm text-slate-700">힘들 때 함께 도와주기</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <span class="w-8 h-8 rounded-lg bg-burgundy text-white font-extrabold text-xs flex items-center justify-center shrink-0">05</span>
+            <div class="flex flex-col sm:flex-row sm:items-center sm:gap-3">
+              <span class="font-display font-bold text-burgundy w-36">Inclusion</span>
+              <span class="text-sm text-slate-700">새로운 친구도 함께 참여시키기</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Every role matters (4개 역할 배지) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">EVERY ROLE MATTERS</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">골을 넣는 선수만 중요한 걸까요?</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-2xl mb-1.5">🚨</div>
+            <div class="font-display text-xs font-extrabold text-burgundy tracking-wider">SCORER</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">골을 넣는 선수</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-2xl mb-1.5">🛡️</div>
+            <div class="font-display text-xs font-extrabold text-burgundy tracking-wider">DEFENDER</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">골을 막는 선수</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-2xl mb-1.5">🥅</div>
+            <div class="font-display text-xs font-extrabold text-burgundy tracking-wider">GOALIE</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">퍽을 막아주는 선수</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-2xl mb-1.5">🙌</div>
+            <div class="font-display text-xs font-extrabold text-burgundy tracking-wider">TEAMMATE</div>
+            <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1">서로 격려하고 돕는 선수</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Coach's Story & 8. Bible Verse -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slateDark text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold tracking-wider uppercase text-gold-light">COACH'S STORY / 감독님 이야기</span>
+            <h3 class="text-lg font-bold mt-2 text-white/90">최고의 팀원은 어떤 사람일까요?</h3>
+          </div>
+          <blockquote class="mt-4 pt-4 border-t border-white/15 text-base sm:text-lg font-extrabold text-gold-light leading-snug">
+            “친구들이 여러분과 같은 팀이 되고 싶어 했으면 좋겠어요.”
+          </blockquote>
+        </div>
+
+        <div class="bg-gold-soft rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-gold/50 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">BIBLE / 성경 말씀</span>
+            <h3 class="text-base font-extrabold text-slateDark mt-1">One body, many parts · 고린도전서 12장 12절</h3>
+            <p class="mt-3 text-sm sm:text-base font-bold text-burgundy leading-relaxed">
+              “몸은 하나인데 많은 지체가 있고 몸의 지체가 많으나 한 몸임과 같이 그리스도도 그러하시니라.”
+            </p>
+          </div>
+          <p class="mt-3 pt-3 border-t border-gold/30 text-xs sm:text-sm text-slate-700">
+            우리의 역할은 달라도 모두 소중해요. 하나님께서 소중히 여기시는 친구를 우리도 존중해요.
+          </p>
+        </div>
+      </div>
+
+      <!-- 9. Day 1 Today's Promise (클릭 서약) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-burgundy/20">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">TODAY'S PROMISE</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">Day 1 오늘부터 지킬 약속 (터치해서 서약하기)</h3>
+        <div class="mt-4 space-y-2.5">
+          <button type="button" onclick="togglePledge(this, 'p-d1-1')" data-pledge-id="p-d1-1"
+            class="pledge-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-gold bg-slate-50 transition-all flex items-center gap-3.5">
+            <span class="pledge-box w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0"></span>
+            <div>
+              <div class="font-display font-bold text-burgundy text-sm sm:text-base">I will respect everyone.</div>
+              <div class="text-sm text-slate-700">모든 사람을 존중하겠습니다.</div>
+            </div>
+          </button>
+          <button type="button" onclick="togglePledge(this, 'p-d1-2')" data-pledge-id="p-d1-2"
+            class="pledge-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-gold bg-slate-50 transition-all flex items-center gap-3.5">
+            <span class="pledge-box w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0"></span>
+            <div>
+              <div class="font-display font-bold text-burgundy text-sm sm:text-base">I will encourage my teammates.</div>
+              <div class="text-sm text-slate-700">팀원들을 격려하겠습니다.</div>
+            </div>
+          </button>
+          <button type="button" onclick="togglePledge(this, 'p-d1-3')" data-pledge-id="p-d1-3"
+            class="pledge-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-gold bg-slate-50 transition-all flex items-center gap-3.5">
+            <span class="pledge-box w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0"></span>
+            <div>
+              <div class="font-display font-bold text-burgundy text-sm sm:text-base">We are one team.</div>
+              <div class="text-sm text-slate-700">우리는 하나의 팀입니다.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 2: DAY 2 - EFFORT & RESPONSIBILITY (12.23 WED)
+    ======================================================== -->
+    <section id="panel-day2" class="tab-panel space-y-6">
+      <!-- Day 2 타이틀 배너 -->
+      <div class="rounded-2xl bg-gradient-to-r from-burgundy to-burgundy-light text-white p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="inline-block text-xs font-bold tracking-widest uppercase text-gold-light">DAY 2 · 2026.12.23 WED</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-1">EFFORT & RESPONSIBILITY</h2>
+          <p class="text-sm text-white/90 font-medium">노력하고 책임지는 선수</p>
+        </div>
+        <div class="text-3xl sm:text-4xl">🔥</div>
+      </div>
+
+      <!-- 1. What can I control? (2단 비교 카드) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">WHAT CAN I CONTROL?</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">내가 바꿀 수 있는 것은 무엇일까요?</h3>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          <div class="p-4 sm:p-5 rounded-xl bg-emerald-50 border-2 border-emerald-200">
+            <div class="flex items-center gap-2 font-extrabold text-emerald-800">
+              <span>✅</span>
+              <span>내가 선택할 수 있어요 (집중!)</span>
+            </div>
+            <ul class="mt-3 space-y-2 text-sm sm:text-base font-semibold text-emerald-950">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>연습하는 태도</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>준비하는 습관</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>실수한 뒤의 행동</li>
+            </ul>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-slate-100 border border-slate-200">
+            <div class="flex items-center gap-2 font-extrabold text-slate-600">
+              <span>🍃</span>
+              <span>내가 정할 수 없어요 (내려놓기)</span>
+            </div>
+            <ul class="mt-3 space-y-2 text-sm sm:text-base font-medium text-slate-600">
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>상대 팀의 실력</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>경기 결과</li>
+              <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>친구의 생각</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-4 p-3.5 rounded-xl bg-burgundy text-white text-center font-bold text-sm sm:text-base">
+          🎯 오늘 내가 선택할 수 있는 행동에 집중해요.
+        </div>
+      </div>
+
+      <!-- 2. What is effort? -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">EFFORT / 노력</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">What is effort? 노력이란 무엇일까요?</h3>
+        <div class="mt-4 p-4 sm:p-5 rounded-xl bg-gold-soft border-l-4 border-gold space-y-2">
+          <p class="font-display text-base sm:text-lg font-extrabold text-burgundy">Give your best.</p>
+          <p class="text-base sm:text-lg font-bold text-slateDark">지금 할 수 있는 최선을 다해요.</p>
+          <p class="text-sm sm:text-base text-slate-700">• 어려워도 다시 시도하고, 배운 것을 연습해요.</p>
+          <p class="text-sm sm:text-base text-slate-700">• 도움이 필요하거나 몸이 아프면 코치님께 말해요.</p>
+        </div>
+      </div>
+
+      <!-- 3. 인터랙티브 상황 퀴즈 (Situation 1) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-burgundy text-white text-xs font-bold">SITUATION 1</span>
+          <span class="text-xs font-bold text-slate-500">연습이 마음처럼 되지 않을 때</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-slateDark mt-2">“연습한 기술이 계속 실패해요.”</h3>
+        <p class="text-sm text-slate-500 mt-1">나라면 어떤 선택을 할까요?</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+          <button type="button" onclick="handleQuiz('d2s1', 'A')"
+            class="quiz-opt-d2s1 text-left p-4 rounded-xl border-2 border-slate-200 hover:border-burgundy/50 bg-slate-50 transition-all active:scale-[0.99]">
+            <span class="inline-block w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-extrabold text-center leading-7 text-sm mr-2">A</span>
+            <span class="font-bold text-slateDark">“난 못해. 그만할래.”</span>
+          </button>
+          <button type="button" onclick="handleQuiz('d2s1', 'B')"
+            class="quiz-opt-d2s1 text-left p-4 rounded-xl border-2 border-slate-200 hover:border-burgundy/50 bg-slate-50 transition-all active:scale-[0.99]">
+            <span class="inline-block w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-extrabold text-center leading-7 text-sm mr-2">B</span>
+            <span class="font-bold text-slateDark">“어떻게 하면 될까? 다시 해볼래.”</span>
+          </button>
+        </div>
+        <div id="feedback-d2s1" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+      </div>
+
+      <!-- 4. Small steps make progress (3단계 스텝 카드) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">EFFORT / 성장</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">Small steps make progress</h3>
+        <p class="text-sm text-slate-600 mt-0.5">작은 연습이 쌓이면 성장해요</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-xs font-extrabold text-gold">STEP 01</div>
+            <div class="font-display text-lg font-extrabold text-burgundy mt-1">TRY</div>
+            <div class="text-sm font-bold text-slateDark mt-0.5">시도하기</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-xs font-extrabold text-gold">STEP 02</div>
+            <div class="font-display text-lg font-extrabold text-burgundy mt-1">LEARN</div>
+            <div class="text-sm font-bold text-slateDark mt-0.5">배우기</div>
+          </div>
+          <div class="p-4 rounded-xl bg-gold-soft border-2 border-gold text-center">
+            <div class="text-xs font-extrabold text-burgundy">STEP 03</div>
+            <div class="font-display text-lg font-extrabold text-burgundy mt-1">TRY AGAIN</div>
+            <div class="text-sm font-bold text-slateDark mt-0.5">다시 시도하기</div>
+          </div>
+        </div>
+        <p class="mt-3 text-center text-sm font-semibold text-slate-600">💡 어제의 나보다 한 걸음 더 성장하려면 무엇을 해볼까요?</p>
+      </div>
+
+      <!-- 5. Effort when no one is watching -->
+      <div class="bg-slateDark text-white rounded-2xl p-5 sm:p-6 shadow-md">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-gold-light">EFFORT WHEN NO ONE IS WATCHING</span>
+        <h3 class="text-lg sm:text-xl font-extrabold mt-1">아무도 보고 있지 않을 때도 노력할 수 있나요?</h3>
+        <p class="text-sm sm:text-base text-white/85 mt-2">
+          코치님이 다른 친구를 보고 있어요. 나는 어떻게 행동할까요?
+        </p>
+        <div class="mt-4 p-3.5 rounded-xl bg-white/10 border border-gold/40 text-gold-light font-bold text-sm sm:text-base">
+          ✨ 스스로 집중하고 연습하는 습관을 만들어요.
+        </div>
+      </div>
+
+      <!-- 6. What is responsibility? & My responsibilities -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">RESPONSIBILITY / 책임감</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">What is responsibility? 책임감이란 무엇일까요?</h3>
+        <div class="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="font-display font-extrabold text-burgundy">Do your part.</p>
+          <p class="text-sm sm:text-base font-semibold text-slateDark mt-1">
+            내가 맡은 일을 스스로 해내요. 약속을 지키고, 내가 한 행동에 책임을 져요. 혼자 하기 어렵다면 필요한 도움을 요청해요.
+          </p>
+        </div>
+
+        <h4 class="text-base font-extrabold text-slateDark mt-5 mb-3">하키 선수로서 내가 할 수 있는 일 (My Responsibilities)</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+            <span class="text-2xl">🎒</span>
+            <div>
+              <div class="font-bold text-slateDark">Preparation <span class="text-burgundy">준비</span></div>
+              <p class="text-sm text-slate-600 mt-0.5">내 장비를 점검하고 챙기기</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+            <span class="text-2xl">⏰</span>
+            <div>
+              <div class="font-bold text-slateDark">Punctuality <span class="text-burgundy">시간</span></div>
+              <p class="text-sm text-slate-600 mt-0.5">약속한 시간에 도착하기 위해 준비하기</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+            <span class="text-2xl">👀</span>
+            <div>
+              <div class="font-bold text-slateDark">Focus <span class="text-burgundy">집중</span></div>
+              <p class="text-sm text-slate-600 mt-0.5">코치님 설명을 듣고 안전 수칙 지키기</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+            <span class="text-2xl">🧹</span>
+            <div>
+              <div class="font-bold text-slateDark">Clean-up <span class="text-burgundy">정리</span></div>
+              <p class="text-sm text-slate-600 mt-0.5">내 물건과 사용한 자리를 정리하기</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. 인터랙티브 상황 퀴즈 (Situation 2 - Own your mistake) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-burgundy text-white text-xs font-bold">SITUATION 2</span>
+          <span class="text-xs font-bold text-slate-500">Own your mistake · 내가 실수했을 때</span>
+        </div>
+        <h3 class="text-lg font-extrabold text-slateDark mt-2">“내가 약속을 잊어서 친구가 기다렸어요.”</h3>
+        <p class="text-sm text-slate-500 mt-1">어떻게 행동하는 것이 책임감 있는 선수일까요?</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+          <button type="button" onclick="handleQuiz('d2s2', 'A')"
+            class="quiz-opt-d2s2 text-left p-4 rounded-xl border-2 border-slate-200 hover:border-burgundy/50 bg-slate-50 transition-all active:scale-[0.99]">
+            <span class="inline-block w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-extrabold text-center leading-7 text-sm mr-2">A</span>
+            <span class="font-bold text-slateDark">다른 사람 탓을 한다.</span>
+          </button>
+          <button type="button" onclick="handleQuiz('d2s2', 'B')"
+            class="quiz-opt-d2s2 text-left p-4 rounded-xl border-2 border-slate-200 hover:border-burgundy/50 bg-slate-50 transition-all active:scale-[0.99]">
+            <span class="inline-block w-7 h-7 rounded-full bg-slate-200 text-slate-700 font-extrabold text-center leading-7 text-sm mr-2">B</span>
+            <span class="font-bold text-slateDark">솔직히 말하고 사과한다.</span>
+          </button>
+        </div>
+        <div id="feedback-d2s2" class="hidden mt-4 p-4 rounded-xl text-sm leading-relaxed"></div>
+      </div>
+
+      <!-- 8. Coach's Story & 9. Bible Verse -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slateDark text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold tracking-wider uppercase text-gold-light">COACH'S STORY / 감독님 이야기</span>
+            <h3 class="text-lg font-bold mt-2 text-white/90">팀이 나를 믿을 수 있는 선수가 되려면?</h3>
+          </div>
+          <blockquote class="mt-4 pt-4 border-t border-white/15 text-base sm:text-lg font-extrabold text-gold-light leading-snug">
+            “작은 약속을 지키는 선수가 되어 봐요.”
+          </blockquote>
+        </div>
+
+        <div class="bg-gold-soft rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-gold/50 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">BIBLE / 성경 말씀</span>
+            <h3 class="text-base font-extrabold text-slateDark mt-1">Work with all your heart · 골로새서 3장 23절</h3>
+            <p class="mt-3 text-sm sm:text-base font-bold text-burgundy leading-relaxed">
+              “무슨 일을 하든지 마음을 다하여 주께 하듯 하고 사람에게 하듯 하지 말라”
+            </p>
+          </div>
+          <p class="mt-3 pt-3 border-t border-gold/30 text-xs sm:text-sm text-slate-700">
+            하나님을 생각하며 맡은 일에 마음을 다해요. 아무도 보지 않아도 성실하게 행동해요.
+          </p>
+        </div>
+      </div>
+
+      <!-- 10. Day 2 Today's Promise (클릭 서약) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-burgundy/20">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">TODAY'S PROMISE</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">Day 2 오늘부터 지킬 약속 (터치해서 서약하기)</h3>
+        <div class="mt-4 space-y-2.5">
+          <button type="button" onclick="togglePledge(this, 'p-d2-1')" data-pledge-id="p-d2-1"
+            class="pledge-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-gold bg-slate-50 transition-all flex items-center gap-3.5">
+            <span class="pledge-box w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0"></span>
+            <div>
+              <div class="font-display font-bold text-burgundy text-sm sm:text-base">I will give my best.</div>
+              <div class="text-sm text-slate-700">내가 할 수 있는 최선을 다하겠습니다.</div>
+            </div>
+          </button>
+          <button type="button" onclick="togglePledge(this, 'p-d2-2')" data-pledge-id="p-d2-2"
+            class="pledge-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-gold bg-slate-50 transition-all flex items-center gap-3.5">
+            <span class="pledge-box w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0"></span>
+            <div>
+              <div class="font-display font-bold text-burgundy text-sm sm:text-base">I will do my part.</div>
+              <div class="text-sm text-slate-700">맡은 일을 책임감 있게 해내겠습니다.</div>
+            </div>
+          </button>
+          <button type="button" onclick="togglePledge(this, 'p-d2-3')" data-pledge-id="p-d2-3"
+            class="pledge-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-gold bg-slate-50 transition-all flex items-center gap-3.5">
+            <span class="pledge-box w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0"></span>
+            <div>
+              <div class="font-display font-bold text-burgundy text-sm sm:text-base">I will learn from my mistakes.</div>
+              <div class="text-sm text-slate-700">실수에서 배우겠습니다.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 3: DAY 3 - HUMILITY & SPORTSMANSHIP (12.24 THU)
+    ======================================================== -->
+    <section id="panel-day3" class="tab-panel space-y-6">
+      <!-- Day 3 타이틀 배너 -->
+      <div class="rounded-2xl bg-gradient-to-r from-burgundy to-burgundy-light text-white p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <span class="inline-block text-xs font-bold tracking-widest uppercase text-gold-light">DAY 3 · 2026.12.24 THU</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold mt-1">HUMILITY & SPORTSMANSHIP</h2>
+          <p class="text-sm text-white/90 font-medium">겸손과 스포츠맨십</p>
+        </div>
+        <div class="text-3xl sm:text-4xl">🏆</div>
+      </div>
+
+      <!-- 1. What is humility? (Confidence vs Arrogance) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">HUMILITY / 겸손</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">What is humility?</h3>
+        <p class="text-sm text-slate-600 mt-0.5">잘한 일을 자랑스러워하면서도 겸손할 수 있을까요?</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+          <div class="p-4 sm:p-5 rounded-xl bg-emerald-50 border-2 border-emerald-200 text-center">
+            <div class="text-xs font-extrabold tracking-wider text-emerald-700 uppercase">Confidence · 자신감</div>
+            <p class="text-lg sm:text-xl font-extrabold text-emerald-950 mt-2">“나는 잘할 수 있어!”</p>
+          </div>
+          <div class="p-4 sm:p-5 rounded-xl bg-amber-50 border-2 border-amber-200 text-center">
+            <div class="text-xs font-extrabold tracking-wider text-amber-700 uppercase">Arrogance · 교만</div>
+            <p class="text-lg sm:text-xl font-extrabold text-amber-950 mt-2">“나만 잘해!”</p>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 rounded-xl bg-gold-soft border-l-4 border-gold text-sm sm:text-base font-bold text-slateDark">
+          ✨ 내가 잘한 일도 기뻐하고, 친구가 도운 일도 기억해요.
+        </div>
+      </div>
+
+      <!-- 2. Who helped score the goal? (SVG 아이스링크 패스 연결도) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">HUMILITY / 겸손</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">Who helped score the goal?</h3>
+        <p class="text-sm text-slate-600 mt-0.5">골이 들어가기 전으로 시간을 돌려 볼까요?</p>
+
+        <!-- 아이스링크 다이어그램 SVG -->
+        <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 flex justify-center">
+          <svg class="w-full max-w-[560px] h-auto" viewBox="0 0 560 200" aria-label="골 과정 아이스링크 다이어그램">
+            <!-- 링크 외곽 -->
+            <rect x="6" y="6" width="548" height="188" rx="22" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5" />
+            <!-- 블루라인 2개 -->
+            <line x1="190" y1="6" x2="190" y2="194" stroke="#60A5FA" stroke-width="3" />
+            <line x1="370" y1="6" x2="370" y2="194" stroke="#60A5FA" stroke-width="3" />
+            <!-- 센터 레드라인 & 페이스오프 서클 -->
+            <line x1="280" y1="6" x2="280" y2="194" stroke="#F87171" stroke-width="3" opacity="0.8" />
+            <circle cx="280" cy="100" r="34" fill="none" stroke="#F87171" stroke-width="2.5" opacity="0.7" />
+            <!-- 골대 2개 -->
+            <rect x="18" y="76" width="10" height="48" rx="3" fill="#6B1325" />
+            <rect x="532" y="76" width="10" height="48" rx="3" fill="#6B1325" />
+            <!-- 패스 점선 -->
+            <line x1="78" y1="100" x2="148" y2="54" stroke="#1E293B" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round" />
+            <line x1="176" y1="56" x2="394" y2="128" stroke="#1E293B" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round" />
+            <line x1="444" y1="126" x2="518" y2="104" stroke="#1E293B" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round" />
+            <!-- 선수 1, 2, 3 -->
+            <circle cx="70" cy="100" r="22" fill="#6B1325" />
+            <text x="70" y="106" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" font-family="Inter, sans-serif">1</text>
+            <circle cx="160" cy="52" r="22" fill="#6B1325" />
+            <text x="160" y="58" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" font-family="Inter, sans-serif">2</text>
+            <circle cx="420" cy="128" r="22" fill="#6B1325" />
+            <text x="420" y="134" text-anchor="middle" fill="#FFFFFF" font-size="16" font-weight="800" font-family="Inter, sans-serif">3</text>
+          </svg>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-burgundy text-white font-extrabold text-sm flex items-center justify-center shrink-0">1</span>
+            <span class="text-sm font-bold text-slateDark">골리가 슛을 막아요.</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-burgundy text-white font-extrabold text-sm flex items-center justify-center shrink-0">2</span>
+            <span class="text-sm font-bold text-slateDark">수비수가 패스해요.</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-gold-soft border-2 border-gold flex items-center gap-3">
+            <span class="w-8 h-8 rounded-full bg-burgundy text-white font-extrabold text-sm flex items-center justify-center shrink-0">3</span>
+            <span class="text-sm font-bold text-burgundy">내가 골을 넣어요!</span>
+          </div>
+        </div>
+        <p class="mt-3 text-sm sm:text-base font-semibold text-slate-700 text-center">
+          골을 넣은 건 나예요. 그 기회를 만들어 준 친구는 누구였나요?
+        </p>
+      </div>
+
+      <!-- 3. Can you teach me? -->
+      <div class="bg-slateDark text-white rounded-2xl p-5 sm:p-6 shadow-md">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-gold-light">HUMILITY / 겸손</span>
+        <h3 class="text-lg sm:text-xl font-extrabold mt-1">Can you teach me?</h3>
+        <p class="text-sm sm:text-base text-white/85 mt-1">나보다 어린 친구가 방향을 더 빠르게 바꿔요.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+          <div class="p-3.5 rounded-xl bg-white/10 border border-white/15 font-bold text-sm sm:text-base">
+            “어떻게 그렇게 빨리 돌았어?”
+          </div>
+          <div class="p-3.5 rounded-xl bg-white/10 border border-white/15 font-bold text-sm sm:text-base">
+            “한 번만 천천히 보여 줄래?”
+          </div>
+        </div>
+        <div class="mt-4 p-3.5 rounded-xl bg-gold/20 border border-gold/40 text-gold-light font-bold text-sm sm:text-base">
+          💡 나보다 어린 친구에게도 배울 점이 있어요.
+        </div>
+      </div>
+
+      <!-- 4. What is sportsmanship? (Before / During / After) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">SPORTSMANSHIP / 스포츠맨십</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">What is sportsmanship?</h3>
+        <p class="text-sm text-slate-600 mt-0.5">끝까지 최선을 다하면서 상대와 규칙을 존중해요</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 mt-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-display text-xs font-extrabold text-burgundy uppercase tracking-wider">Before · 경기 전</div>
+            <p class="text-sm sm:text-base font-bold text-slateDark mt-1.5">상대 팀과 반갑게 인사해요.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-display text-xs font-extrabold text-burgundy uppercase tracking-wider">During · 경기 중</div>
+            <p class="text-sm sm:text-base font-bold text-slateDark mt-1.5">약속한 규칙을 지키며 힘껏 뛰어요.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-gold-soft border-2 border-gold">
+            <div class="font-display text-xs font-extrabold text-burgundy uppercase tracking-wider">After · 경기 후</div>
+            <p class="text-sm sm:text-base font-bold text-slateDark mt-1.5">상대의 좋은 플레이를 칭찬해요.</p>
+          </div>
+        </div>
+        <p class="mt-3 text-center text-sm font-semibold text-slate-600">
+          상대를 존중하면서도 끝까지 힘껏 겨룰 수 있어요.
+        </p>
+      </div>
+
+      <!-- 5. When we win & 6. When we lose (스코어보드 카드) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- WIN -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-emerald-200 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold tracking-wider uppercase text-emerald-700">SPORTSMANSHIP / 승리</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">FINAL 경기 종료</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slateDark mt-1">When we win</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">우리 팀이 이겼어요. 어떤 말로 기쁨을 나눌까요?</p>
+
+            <!-- 스코어보드 -->
+            <div class="mt-4 py-3 px-4 rounded-xl bg-slateDark text-white flex items-center justify-center gap-5">
+              <div class="text-center">
+                <div class="text-[11px] text-white/70 font-bold">시카나이츠</div>
+                <div class="font-display text-2xl font-extrabold text-gold-light">3</div>
+              </div>
+              <div class="font-display text-xl font-bold text-white/50">:</div>
+              <div class="text-center">
+                <div class="text-[11px] text-white/70 font-bold">상대 팀</div>
+                <div class="font-display text-2xl font-extrabold text-white">2</div>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="text-xs font-bold text-emerald-700">우리 팀에게</div>
+                <div class="font-bold text-emerald-950 mt-0.5">“끝까지 같이 뛰어서 이겼어!”</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-slate-500">상대 선수에게</div>
+                <div class="font-bold text-slateDark mt-0.5">“마지막 패스 정말 잘 막았어.”</div>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-slate-600">
+            이긴 기쁨은 함께 나누고, 상대가 잘한 플레이도 칭찬해요.
+          </p>
+        </div>
+
+        <!-- LOSE -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-burgundy/25 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">SPORTSMANSHIP / 패배</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-burgundy/10 text-burgundy text-[11px] font-extrabold">FINAL 경기 종료</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-slateDark mt-1">When we lose</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">한 골 차로 졌어요. 우리 골리가 고개를 숙였어요.</p>
+
+            <!-- 스코어보드 -->
+            <div class="mt-4 py-3 px-4 rounded-xl bg-slateDark text-white flex items-center justify-center gap-5">
+              <div class="text-center">
+                <div class="text-[11px] text-white/70 font-bold">시카나이츠</div>
+                <div class="font-display text-2xl font-extrabold text-white">2</div>
+              </div>
+              <div class="font-display text-xl font-bold text-white/50">:</div>
+              <div class="text-center">
+                <div class="text-[11px] text-white/70 font-bold">상대 팀</div>
+                <div class="font-display text-2xl font-extrabold text-gold-light">3</div>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-gold-soft border border-gold/50">
+                <div class="text-xs font-bold text-burgundy">우리 팀에게</div>
+                <div class="font-bold text-slateDark mt-0.5">“나도 아쉬워. 끝까지 막아 줘서 고마워.”</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-slate-500">상대 선수에게</div>
+                <div class="font-bold text-slateDark mt-0.5">“오늘 좋은 경기였어. 다음에 또 만나자!”</div>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 pt-3 border-t border-slate-100 text-xs font-bold text-slate-600">
+            함께 이기고 함께 져요. 마지막 실수 한 번으로 친구를 탓하지 않아요.
+          </p>
+        </div>
+      </div>
+
+      <!-- 7. What if I disagree? (Stop / Breathe / Ask) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">SPORTSMANSHIP / 판정</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">What if I disagree?</h3>
+        <p class="text-sm text-slate-600 mt-0.5">심판 판정이 억울할 때는 어떻게 할까요?</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-xs font-extrabold text-gold">STEP 1</div>
+            <div class="font-display text-lg font-extrabold text-burgundy mt-1">Stop</div>
+            <div class="text-sm font-semibold text-slateDark mt-1">휘슬이 울리면 멈춰요.</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-xs font-extrabold text-gold">STEP 2</div>
+            <div class="font-display text-lg font-extrabold text-burgundy mt-1">Breathe</div>
+            <div class="text-sm font-semibold text-slateDark mt-1">숨을 천천히 한 번 골라요.</div>
+          </div>
+          <div class="p-4 rounded-xl bg-gold-soft border-2 border-gold text-center">
+            <div class="text-xs font-extrabold text-burgundy">STEP 3</div>
+            <div class="font-display text-lg font-extrabold text-burgundy mt-1">Ask</div>
+            <div class="text-sm font-semibold text-slateDark mt-1">벤치에서 감독님 또는 코치님께 물어봐요.</div>
+          </div>
+        </div>
+        <p class="mt-3 text-center text-sm font-semibold text-slate-600">
+          판정이 억울해도 다음에 할 말과 행동은 내가 고를 수 있어요.
+        </p>
+      </div>
+
+      <!-- 8. Coach's Story & 9. Bible Verse -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slateDark text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold tracking-wider uppercase text-gold-light">COACH'S STORY / 감독님 이야기</span>
+            <h3 class="text-lg font-bold mt-2 text-white/95">Which player do you remember?</h3>
+            <p class="text-xs sm:text-sm text-white/75 mt-0.5">다시 한 팀이 되고 싶은 선수는 누구인가요?</p>
+            <div class="mt-4 space-y-2 text-sm">
+              <div class="p-2.5 rounded-lg bg-white/10">
+                <span class="text-gold-light font-bold">내가 패스를 놓친 순간 →</span> 벤치에서 들은 말: “다음에는 더 잘 패스할게.”
+              </div>
+              <div class="p-2.5 rounded-lg bg-white/10">
+                <span class="text-gold-light font-bold">그 말을 들은 순간 →</span> “응 나도 다음에는 더 집중해서 잡아볼게.”
+              </div>
+            </div>
+          </div>
+          <blockquote class="mt-4 pt-3 border-t border-white/15 text-sm sm:text-base font-extrabold text-gold-light leading-snug">
+            한마디가 친구에게 다시 도전할 용기를 줄 수 있어요.
+          </blockquote>
+        </div>
+
+        <div class="bg-gold-soft rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-gold/50 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">BIBLE / 성경 말씀</span>
+            <h3 class="text-base font-extrabold text-slateDark mt-1">Honor one another · 로마서 12장 10절 (개역개정)</h3>
+            <p class="mt-3 text-sm sm:text-base font-bold text-burgundy leading-relaxed">
+              “형제를 사랑하여 서로 우애하고 존경하기를 서로 먼저 하며”
+            </p>
+          </div>
+          <p class="mt-3 pt-3 border-t border-gold/30 text-xs sm:text-sm text-slate-700">
+            내가 먼저 인사하고, 먼저 미안하다고 말하고, 먼저 고맙다고 말해요.
+          </p>
+        </div>
+      </div>
+
+      <!-- 10. Animal Charades CHALLENGE -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-burgundy/10 text-3xl flex items-center justify-center shrink-0">🦁</div>
+        <div class="flex-1">
+          <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">CHALLENGE / 1분</span>
+          <h3 class="text-lg font-extrabold text-slateDark mt-0.5">Animal Charades · 동물 몸으로 말해요</h3>
+          <p class="text-sm text-slate-600 mt-1">5명씩 한 팀, 팀당 1분! 친구가 어려워할 때 <strong>“괜찮아, 천천히 해도 돼!”</strong>라고 말해요.</p>
+        </div>
+      </div>
+
+      <!-- 11. CAMP FINALE: Our team promise -->
+      <div class="bg-gradient-to-br from-burgundy-dark via-burgundy to-burgundy-light text-white rounded-2xl p-5 sm:p-6 shadow-md">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-gold-light">CAMP FINALE / 겨울캠프 마무리</span>
+        <h3 class="text-lg sm:text-xl font-extrabold mt-1">Our team promise</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+          <div class="p-4 rounded-xl bg-white/10 border border-white/15">
+            <div class="text-xs font-extrabold text-gold-light">DAY 1</div>
+            <div class="font-display font-bold text-sm mt-0.5">Respect & Teamwork</div>
+            <p class="text-sm text-white/90 mt-2">친구의 말을 끝까지 들을게요.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/10 border border-white/15">
+            <div class="text-xs font-extrabold text-gold-light">DAY 2</div>
+            <div class="font-display font-bold text-sm mt-0.5">Effort & Responsibility</div>
+            <p class="text-sm text-white/90 mt-2">내가 맡은 일에 최선을 다할게요.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/15 border-2 border-gold/60">
+            <div class="text-xs font-extrabold text-gold-light">DAY 3</div>
+            <div class="font-display font-bold text-sm mt-0.5">Humility & Sportsmanship</div>
+            <p class="text-sm text-white/95 font-semibold mt-2">이겨도 져도 내가 먼저 인사할게요.</p>
+          </div>
+        </div>
+        <p class="mt-4 text-center text-sm sm:text-base font-extrabold text-gold-light">
+          좋은 선수, 좋은 친구로 성장하자.
+        </p>
+      </div>
+
+      <!-- 12. Day 3 Today's Promise (클릭 서약) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border-2 border-burgundy/20">
+        <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">TODAY'S PROMISE</span>
+        <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-1">Day 3 오늘부터 지킬 약속 (터치해서 서약하기)</h3>
+        <div class="mt-4 space-y-2.5">
+          <button type="button" onclick="togglePledge(this, 'p-d3-1')" data-pledge-id="p-d3-1"
+            class="pledge-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-gold bg-slate-50 transition-all flex items-center gap-3.5">
+            <span class="pledge-box w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0"></span>
+            <div>
+              <div class="font-display font-bold text-burgundy text-sm sm:text-base">I will remember who helped me.</div>
+              <div class="text-sm text-slate-700">내가 잘한 일도 기뻐하고, 나를 도와준 친구도 기억하겠습니다.</div>
+            </div>
+          </button>
+          <button type="button" onclick="togglePledge(this, 'p-d3-2')" data-pledge-id="p-d3-2"
+            class="pledge-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-gold bg-slate-50 transition-all flex items-center gap-3.5">
+            <span class="pledge-box w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0"></span>
+            <div>
+              <div class="font-display font-bold text-burgundy text-sm sm:text-base">I will greet first, win or lose.</div>
+              <div class="text-sm text-slate-700">이겨도 져도 내가 먼저 인사하고 존중하겠습니다.</div>
+            </div>
+          </button>
+          <button type="button" onclick="togglePledge(this, 'p-d3-3')" data-pledge-id="p-d3-3"
+            class="pledge-btn w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-gold bg-slate-50 transition-all flex items-center gap-3.5">
+            <span class="pledge-box w-6 h-6 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold shrink-0"></span>
+            <div>
+              <div class="font-display font-bold text-burgundy text-sm sm:text-base">Stop, Breathe, Ask.</div>
+              <div class="text-sm text-slate-700">판정이 억울해도 멈추고 숨을 고른 뒤 코치님께 물어보겠습니다.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TAB 4: PRE-PRACTICE MIND CHECK (훈련 전 마인드 체크)
+    ======================================================== -->
+    <section id="panel-check" class="tab-panel space-y-6">
+      <!-- 1. 오늘의 마인드 카드 (랜덤 뽑기) -->
+      <div class="bg-gradient-to-br from-burgundy-dark via-burgundy to-burgundy-light text-white rounded-2xl p-5 sm:p-6 shadow-md">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold tracking-wider uppercase text-gold-light">TODAY'S MIND CARD</span>
+            <h2 class="text-lg sm:text-xl font-extrabold mt-0.5">훈련 전 원포인트 마인드 카드 뽑기</h2>
+          </div>
+          <button type="button" onclick="drawRandomMindCard()"
+            class="px-4 py-2.5 rounded-xl bg-gold hover:bg-gold-light text-slateDark font-extrabold text-sm shadow-sm transition-all active:scale-95 shrink-0">
+            🎲 오늘의 카드 뽑기
+          </button>
+        </div>
+
+        <div id="mind-card-display" class="mt-4 p-5 rounded-xl bg-white/10 border border-gold/40 backdrop-blur-sm">
+          <div id="mind-card-tag" class="text-xs font-bold text-gold-light uppercase tracking-wider">DAY 1 · RESPECT</div>
+          <p id="mind-card-en" class="font-display text-base sm:text-lg font-extrabold text-white mt-1">
+            Every person matters.
+          </p>
+          <p id="mind-card-ko" class="text-sm sm:text-base text-white/90 mt-1">
+            모든 사람은 소중해요. 나와 달라도 소중하게 대하는 선수가 되어 봐요!
+          </p>
+        </div>
+      </div>
+
+      <!-- 2. 훈련 전 체크리스트 (4가지 책임 + Day 1~3 핵심 다짐) -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-extrabold tracking-wider uppercase text-burgundy">PRE-PRACTICE CHECKLIST</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slateDark mt-0.5">나의 1분 마인드 체크리스트</h3>
+          </div>
+          <button type="button" onclick="resetChecklist()" class="text-xs font-bold text-slate-400 hover:text-burgundy underline px-2 py-1">
+            체크 초기화
+          </button>
+        </div>
+
+        <!-- 진행률 바 -->
+        <div class="mb-5">
+          <div class="flex justify-between text-xs font-bold text-slate-600 mb-1.5">
+            <span>오늘의 준비 진행률</span>
+            <span id="checklist-progress-text" class="text-burgundy">0 / 13 완료</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-burgundy to-gold transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 파트 A: 하키 선수 4가지 책임 -->
+        <h4 class="text-sm font-extrabold text-burgundy mb-2.5">🏒 하키 선수의 4가지 책임</h4>
+        <div id="checklist-responsibilities" class="space-y-2 mb-6"></div>
+
+        <!-- 파트 B: Day 1~3 핵심 다짐 9가지 -->
+        <h4 class="text-sm font-extrabold text-burgundy mb-2.5">⭐ Day 1 ~ 3 핵심 다짐 9가지</h4>
+        <div id="checklist-promises" class="space-y-2"></div>
+      </div>
+
+      <!-- 3. 오늘의 한 줄 다짐 & 완료 버튼 -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+        <div>
+          <label for="daily-pledge-input" class="block text-sm font-extrabold text-slateDark mb-2">
+            ✍️ 오늘의 한 줄 다짐 (예: "실수해도 포기하지 않고 끝까지 스케이팅하기!")
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="daily-pledge-input" type="text" maxlength="80"
+              placeholder="오늘 링크에서 지키고 싶은 나만의 약속을 적어보세요"
+              class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-burgundy/40 focus:border-burgundy text-sm" />
+            <button type="button" onclick="saveDailyPledge()"
+              class="px-5 py-3 rounded-xl bg-slateDark hover:bg-slate-700 text-white font-bold text-sm transition-all shrink-0">
+              저장하기
+            </button>
+          </div>
+          <div id="pledge-saved-notice" class="hidden mt-2 text-xs font-bold text-emerald-700">
+            ✅ 오늘의 한 줄 다짐이 저장되었습니다!
+          </div>
+        </div>
+
+        <!-- 최근 저장된 다짐 목록 -->
+        <div id="saved-pledges-container" class="hidden pt-2">
+          <div class="text-xs font-bold text-slate-500 mb-2">📌 나의 최근 다짐 기록</div>
+          <ul id="saved-pledges-list" class="space-y-1.5 text-sm text-slate-700"></ul>
+        </div>
+
+        <!-- 완료 버튼 & 스탬프 보드 -->
+        <div class="pt-4 border-t border-slate-100">
+          <button type="button" onclick="completeMindTraining()"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-burgundy to-burgundy-light hover:from-burgundy-light hover:to-burgundy text-white font-extrabold text-base sm:text-lg shadow-md transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+            <span>🏅</span>
+            <span>오늘의 마인드 트레이닝 완료!</span>
+          </button>
+
+          <!-- 축하 배너 (완료 클릭 시 표시) -->
+          <div id="celebration-banner" class="hidden mt-4 p-4 rounded-xl bg-gold-soft border-2 border-gold text-center pop-in">
+            <div class="text-2xl mb-1">🎉🏒🔥</div>
+            <div class="font-extrabold text-burgundy text-base sm:text-lg">멋져요! 마인드 트레이닝 완료!</div>
+            <p class="text-xs sm:text-sm text-slate-700 mt-1">
+              오늘도 멋진 SICA KNIGHTS 선수로 한 걸음 더 성장했어요!
+            </p>
+          </div>
+
+          <!-- 누적 스탬프 표시 -->
+          <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-bold text-slate-500">누적 마인드 트레이닝</div>
+              <div class="text-lg font-extrabold text-burgundy mt-0.5">
+                총 <span id="total-stamp-count">0</span>회 완료
+              </div>
+            </div>
+            <div id="stamp-icons" class="flex flex-wrap justify-end gap-1 max-w-[180px] text-lg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="mt-auto py-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-white">
+    <p class="font-display font-bold text-slate-500">SICA KNIGHTS WINTER CAMP 2026</p>
+    <p class="mt-1">Respect & Teamwork · Effort & Responsibility · Humility & Sportsmanship</p>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC
+  ========================================================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. 안전한 localStorage 헬퍼 (iFrame 등 제한 환경 대비)
+    // ---------------------------------------------------------
+    const Storage = {
+      get(key, fallback) {
+        try {
+          const val = localStorage.getItem(key);
+          return val !== null ? JSON.parse(val) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      },
+      set(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // 저장 불가 환경에서는 메모리 상태만 유지
+        }
+      }
+    };
+
+    // ---------------------------------------------------------
+    // 2. 탭 전환 로직
+    // ---------------------------------------------------------
+    function switchTab(tabId) {
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(p => p.classList.remove('active'));
+      const targetPanel = document.getElementById('panel-' + tabId);
+      if (targetPanel) targetPanel.classList.add('active');
+
+      const buttons = document.querySelectorAll('.tab-btn');
+      buttons.forEach(btn => {
+        btn.classList.remove('bg-burgundy', 'text-white', 'shadow-sm');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        btn.setAttribute('aria-selected', 'false');
+      });
+
+      const activeBtn = document.getElementById('tab-btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        activeBtn.classList.add('bg-burgundy', 'text-white', 'shadow-sm');
+        activeBtn.setAttribute('aria-selected', 'true');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---------------------------------------------------------
+    // 3. 인터랙티브 상황 퀴즈 데이터 및 핸들러
+    // ---------------------------------------------------------
+    const QUIZ_DATA = {
+      d1s1: {
+        A: {
+          correct: false,
+          title: '아쉬운 선택이에요 🤔',
+          msg: '비난하면 친구가 위축되고 팀 분위기가 무너져요. 다시 한번 생각해 볼까요?'
+        },
+        B: {
+          correct: true,
+          title: '최고의 선택이에요! 👏',
+          msg: '실수한 친구를 격려해 줄 때 팀이 더 강해져요.',
+          question: '💬 생각 질문: 내가 실수했을 때 어떤 말을 들으면 다시 용기가 날까요?'
+        }
+      },
+      d1s2: {
+        A: {
+          correct: false,
+          title: '아쉬운 선택이에요 🤔',
+          msg: '누구나 처음 시작할 때는 서툴러요. 놀림을 받으면 하키가 재미없어질 수 있어요. 다시 선택해 볼까요?'
+        },
+        B: {
+          correct: true,
+          title: '멋진 SICA KNIGHTS 선수예요! 🌟',
+          msg: '먼저 다가가 인사하고 도와주는 것이 진짜 존중과 팀워크예요.',
+          question: '💬 생각 질문: 코치님 설명을 이미 알고 있거나, 상대 팀을 크게 이기고 있을 때는 어떻게 해야 할까요?'
+        }
+      },
+      d2s1: {
+        A: {
+          correct: false,
+          title: '조금만 더 힘내볼까요? 💪',
+          msg: '포기하면 거기서 멈추지만, 한 번 더 시도하면 어제보다 성장할 수 있어요!'
+        },
+        B: {
+          correct: true,
+          title: '최고의 노력하는 태도예요! 🔥',
+          msg: '실패는 성장의 과정이에요. 방법을 찾고 다시 도전하는 선수가 결국 해냅니다!',
+          question: '💬 생각 질문: 잘 안 될 때 코치님에게 무엇을 물어볼 수 있을까요?'
+        }
+      },
+      d2s2: {
+        A: {
+          correct: false,
+          title: '다시 생각해 볼까요? 🤔',
+          msg: '다른 사람 탓을 하면 신뢰를 잃게 돼요. 내 실수를 인정하는 용기가 필요해요!'
+        },
+        B: {
+          correct: true,
+          title: '책임감 있는 멋진 선택이에요! 👍',
+          msg: '솔직하게 말하고 사과할 때 친구들과 팀이 나를 더 믿을 수 있게 돼요.',
+          question: '💬 생각 질문: 다음에는 약속을 지키기 위해 무엇을 바꿀까요?'
+        }
+      }
+    };
+
+    function handleQuiz(quizId, choice) {
+      const data = QUIZ_DATA[quizId][choice];
+      const feedbackEl = document.getElementById('feedback-' + quizId);
+      const buttons = document.querySelectorAll('.quiz-opt-' + quizId);
+
+      buttons.forEach((btn, idx) => {
+        const opt = idx === 0 ? 'A' : 'B';
+        btn.classList.remove('border-emerald-500', 'bg-emerald-50', 'border-amber-400', 'bg-amber-50');
+        btn.classList.add('border-slate-200', 'bg-slate-50');
+        if (opt === choice) {
+          btn.classList.remove('border-slate-200', 'bg-slate-50');
+          if (data.correct) {
+            btn.classList.add('border-emerald-500', 'bg-emerald-50');
+          } else {
+            btn.classList.add('border-amber-400', 'bg-amber-50');
+          }
+        }
+      });
+
+      feedbackEl.className = 'mt-4 p-4 rounded-xl text-sm leading-relaxed pop-in ' +
+        (data.correct
+          ? 'bg-emerald-50 border border-emerald-200 text-emerald-950'
+          : 'bg-amber-50 border border-amber-200 text-amber-950');
+
+      let html = `<div class="font-extrabold text-base mb-1">${data.title}</div><p>${data.msg}</p>`;
+      if (data.question) {
+        html += `<div class="mt-2.5 pt-2.5 border-t border-emerald-200/80 font-bold text-emerald-900">${data.question}</div>`;
+      }
+      feedbackEl.innerHTML = html;
+      feedbackEl.classList.remove('hidden');
+    }
+
+    // ---------------------------------------------------------
+    // 4. Day 1, 2, 3 Today's Promise 서약 토글
+    // ---------------------------------------------------------
+    function togglePledge(btn, id) {
+      const savedPledges = Storage.get('sica_day_pledges', {});
+      const isChecked = !savedPledges[id];
+      savedPledges[id] = isChecked;
+      Storage.set('sica_day_pledges', savedPledges);
+      applyPledgeStyle(btn, isChecked);
+    }
+
+    function applyPledgeStyle(btn, isChecked) {
+      const box = btn.querySelector('.pledge-box');
+      if (isChecked) {
+        btn.classList.remove('border-slate-200', 'bg-slate-50');
+        btn.classList.add('border-gold', 'bg-gold-soft');
+        box.classList.remove('border-slate-300');
+        box.classList.add('border-burgundy', 'bg-burgundy', 'text-white');
+        box.textContent = '✓';
+      } else {
+        btn.classList.remove('border-gold', 'bg-gold-soft');
+        btn.classList.add('border-slate-200', 'bg-slate-50');
+        box.classList.remove('border-burgundy', 'bg-burgundy', 'text-white');
+        box.classList.add('border-slate-300');
+        box.textContent = '';
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 5. 오늘의 마인드 카드 (랜덤 뽑기)
+    // ---------------------------------------------------------
+    const MIND_CARDS = [
+      { tag: 'DAY 1 · RESPECT', en: 'Every person matters.', ko: '모든 사람은 소중해요. 나와 달라도 소중하게 대하는 선수가 되어 봐요!' },
+      { tag: 'DAY 1 · TEAMWORK', en: 'Encourage your teammates.', ko: '친구가 실수했을 때 “괜찮아, 다시 해보자!”라고 먼저 말해 주세요.' },
+      { tag: 'DAY 1 · COACH\'S STORY', en: 'Be the teammate everyone wants.', ko: '“친구들이 여러분과 같은 팀이 되고 싶어 했으면 좋겠어요.”' },
+      { tag: 'DAY 1 · EVERY ROLE', en: 'Every role matters.', ko: '골을 넣는 선수, 막는 선수, 격려하는 선수 모두 팀에 꼭 필요해요.' },
+      { tag: 'DAY 2 · CONTROL', en: 'Focus on what I can control.', ko: '경기 결과보다 오늘 내가 선택할 수 있는 태도와 습관에 집중해요.' },
+      { tag: 'DAY 2 · EFFORT', en: 'Give your best.', ko: '어려워도 포기하지 않고 “어떻게 하면 될까? 다시 해볼래!”라고 도전해요.' },
+      { tag: 'DAY 2 · GROWTH', en: 'TRY → LEARN → TRY AGAIN', ko: '작은 연습이 쌓이면 성장해요. 어제의 나보다 한 걸음 더 나아가요!' },
+      { tag: 'DAY 2 · INTEGRITY', en: 'Effort when no one is watching.', ko: '코치님이 다른 친구를 보고 있을 때도 스스로 집중하고 연습해요.' },
+      { tag: 'DAY 2 · RESPONSIBILITY', en: 'Do your part.', ko: '장비 챙기기, 시간 지키기, 자리 정리까지 내가 맡은 일을 스스로 해내요.' },
+      { tag: 'DAY 2 · BIBLE VERSE', en: 'Work with all your heart (Col 3:23)', ko: '무슨 일을 하든지 마음을 다하여 주께 하듯 성실하게 행동해요.' },
+      { tag: 'DAY 3 · HUMILITY', en: 'Confidence, not arrogance.', ko: '내가 잘한 일도 기뻐하고, 친구가 도운 일도 기억해요.' },
+      { tag: 'DAY 3 · SPORTSMANSHIP', en: 'Stop · Breathe · Ask', ko: '판정이 억울해도 멈추고 숨을 고른 뒤 코치님께 물어봐요.' },
+      { tag: 'DAY 3 · BIBLE VERSE', en: 'Honor one another (Rom 12:10)', ko: '내가 먼저 인사하고, 먼저 미안하다고 말하고, 먼저 고맙다고 말해요.' },
+      { tag: 'DAY 3 · FINALE', en: 'Greet first, win or lose.', ko: '이겨도 져도 내가 먼저 인사하며 좋은 선수, 좋은 친구로 성장해요!' }
+    ];
+
+    let lastCardIdx = 0;
+    function drawRandomMindCard() {
+      let nextIdx = Math.floor(Math.random() * MIND_CARDS.length);
+      if (nextIdx === lastCardIdx) nextIdx = (nextIdx + 1) % MIND_CARDS.length;
+      lastCardIdx = nextIdx;
+
+      const card = MIND_CARDS[nextIdx];
+      const box = document.getElementById('mind-card-display');
+      document.getElementById('mind-card-tag').textContent = card.tag;
+      document.getElementById('mind-card-en').textContent = card.en;
+      document.getElementById('mind-card-ko').textContent = card.ko;
+
+      box.classList.remove('pop-in');
+      void box.offsetWidth;
+      box.classList.add('pop-in');
+    }
+
+    // ---------------------------------------------------------
+    // 6. 훈련 전 마인드 체크리스트 (localStorage 연동)
+    // ---------------------------------------------------------
+    const CHECKLIST_ITEMS = {
+      responsibilities: [
+        { id: 'c-prep', label: '장비 점검 & 스스로 챙기기 (Preparation)' },
+        { id: 'c-time', label: '약속한 시간 지키기 (Punctuality)' },
+        { id: 'c-focus', label: '코치님 설명 집중 & 안전 수칙 지키기 (Focus)' },
+        { id: 'c-clean', label: '내 물건과 사용한 자리 정리하기 (Clean-up)' }
+      ],
+      promises: [
+        { id: 'c-p1', label: '모든 사람을 존중하겠습니다. (I will respect everyone.)' },
+        { id: 'c-p2', label: '팀원들을 격려하겠습니다. (I will encourage my teammates.)' },
+        { id: 'c-p3', label: '우리는 하나의 팀입니다. (We are one team.)' },
+        { id: 'c-p4', label: '내가 할 수 있는 최선을 다하겠습니다. (I will give my best.)' },
+        { id: 'c-p5', label: '맡은 일을 책임감 있게 해내겠습니다. (I will do my part.)' },
+        { id: 'c-p6', label: '실수에서 배우겠습니다. (I will learn from my mistakes.)' },
+        { id: 'c-p7', label: '나를 도와준 친구도 기억하겠습니다. (Remember who helped me.)' },
+        { id: 'c-p8', label: '이겨도 져도 내가 먼저 인사하겠습니다. (Greet first, win or lose.)' },
+        { id: 'c-p9', label: '억울할 땐 Stop, Breathe, Ask 하겠습니다.' }
+      ]
+    };
+
+    function renderChecklist() {
+      const state = Storage.get('sica_checklist_state', {});
+      const respContainer = document.getElementById('checklist-responsibilities');
+      const promContainer = document.getElementById('checklist-promises');
+
+      const buildItem = (item) => {
+        const checked = !!state[item.id];
+        return `
+          <label class="flex items-center gap-3 p-3.5 rounded-xl border-2 cursor-pointer transition-all ${
+            checked ? 'border-emerald-400 bg-emerald-50/70' : 'border-slate-200 bg-slate-50 hover:border-slate-300'
+          }">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')"
+              class="w-5 h-5 accent-burgundy rounded cursor-pointer shrink-0" />
+            <span class="text-sm font-semibold ${checked ? 'text-emerald-950 line-through decoration-emerald-400/70' : 'text-slateDark'}">
+              ${item.label}
+            </span>
+          </label>
+        `;
+      };
+
+      respContainer.innerHTML = CHECKLIST_ITEMS.responsibilities.map(buildItem).join('');
+      promContainer.innerHTML = CHECKLIST_ITEMS.promises.map(buildItem).join('');
+
+      updateChecklistProgress(state);
+    }
+
+    function toggleCheckItem(id) {
+      const state = Storage.get('sica_checklist_state', {});
+      state[id] = !state[id];
+      Storage.set('sica_checklist_state', state);
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      Storage.set('sica_checklist_state', {});
+      document.getElementById('celebration-banner').classList.add('hidden');
+      renderChecklist();
+    }
+
+    function updateChecklistProgress(state) {
+      const total = CHECKLIST_ITEMS.responsibilities.length + CHECKLIST_ITEMS.promises.length;
+      const done = Object.values(state).filter(Boolean).length;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('checklist-progress-text').textContent = `${done} / ${total} 완료`;
+      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+    }
+
+    // ---------------------------------------------------------
+    // 7. 오늘의 한 줄 다짐 저장 & 완료 스탬프 카운터
+    // ---------------------------------------------------------
+    function saveDailyPledge() {
+      const input = document.getElementById('daily-pledge-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const list = Storage.get('sica_daily_pledges', []);
+      const today = new Date().toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' });
+      list.unshift({ date: today, text });
+      Storage.set('sica_daily_pledges', list.slice(0, 5));
+
+      input.value = '';
+      const notice = document.getElementById('pledge-saved-notice');
+      notice.classList.remove('hidden');
+      setTimeout(() => notice.classList.add('hidden'), 2500);
+      renderSavedPledges();
+    }
+
+    function renderSavedPledges() {
+      const list = Storage.get('sica_daily_pledges', []);
+      const container = document.getElementById('saved-pledges-container');
+      const ul = document.getElementById('saved-pledges-list');
+      if (list.length === 0) {
+        container.classList.add('hidden');
+        return;
+      }
+      container.classList.remove('hidden');
+      ul.innerHTML = list.map(item => `
+        <li class="flex items-start gap-2 p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+          <span class="text-xs font-bold text-burgundy bg-burgundy/10 px-2 py-0.5 rounded shrink-0">${item.date}</span>
+          <span class="text-sm font-medium text-slateDark">${escapeHtml(item.text)}</span>
+        </li>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function completeMindTraining() {
+      let count = Storage.get('sica_stamp_count', 0);
+      count += 1;
+      Storage.set('sica_stamp_count', count);
+      renderStamps();
+
+      const banner = document.getElementById('celebration-banner');
+      banner.classList.remove('hidden');
+      banner.classList.remove('pop-in');
+      void banner.offsetWidth;
+      banner.classList.add('pop-in');
+    }
+
+    function renderStamps() {
+      const count = Storage.get('sica_stamp_count', 0);
+      document.getElementById('header-stamp-count').textContent = `${count}회`;
+      document.getElementById('total-stamp-count').textContent = count;
+
+      const maxVisible = Math.min(count, 10);
+      let icons = '';
+      for (let i = 0; i < maxVisible; i++) {
+        icons += '<span title="완료 스탬프">🏅</span>';
+      }
+      if (count > 10) {
+        icons += `<span class="text-xs font-extrabold text-burgundy self-center ml-1">+${count - 10}</span>`;
+      }
+      document.getElementById('stamp-icons').innerHTML = icons || '<span class="text-xs text-slate-400">첫 스탬프에 도전해요!</span>';
+    }
+
+    // ---------------------------------------------------------
+    // 8. 초기 로드
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      const savedDayPledges = Storage.get('sica_day_pledges', {});
+      document.querySelectorAll('.pledge-btn').forEach(btn => {
+        const id = btn.getAttribute('data-pledge-id');
+        if (savedDayPledges[id]) applyPledgeStyle(btn, true);
+      });
+
+      renderChecklist();
+      renderSavedPledges();
+      renderStamps();
+    });
+  </script>
+</body>
+</html>
